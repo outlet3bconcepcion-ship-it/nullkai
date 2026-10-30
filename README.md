@@ -17,10 +17,12 @@ Si el enlace no inicia la descarga, abre [el archivo en GitHub](https://github.c
 
 La tienda actual no cambia mientras no publiques el tema.
 
-En **Configuración del tema → Animaciones** puedes ajustar la entrada, las transiciones y el movimiento. Se respeta la preferencia de movimiento reducido del dispositivo.
+Versión **2.2.0**: el logo original de la portada cambia de escala, gira y se desplaza suavemente según el scroll; al subir vuelve exactamente a su posición. El logo del menú se reduce de forma sutil.
+
+En **Configuración del tema → Animaciones** puedes activar o desactivar **Animar el logo al hacer scroll**, además de la entrada, las transiciones y el movimiento. Se respeta la preferencia de movimiento reducido del dispositivo.
 
 El ZIP contiene únicamente los archivos del tema, sin catálogo ni precios ficticios. No se ha publicado en una tienda Shopify. El logo conserva su diseño original y la paleta usa negro carbón, blanco máscara, gris ceniza y rojo profundo.
 
 ## Verificación del archivo
 
-SHA-256: `1f18a6a4da4f9afd6d55ce2cfd153942a75d3e23d3b8c502780a2fc5b854d638`.
+SHA-256: `0b1fbbe4b3572c2ff72dda0080477f3d9fea50c753c5cfa72475dee9b345f8a2`.
