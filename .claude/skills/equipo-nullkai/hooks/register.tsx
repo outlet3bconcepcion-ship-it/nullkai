@@ -9,6 +9,9 @@ const TITLE = 'Equipo en vivo'
 const LOG_MAX = 40
 const HELPERS_MAX = 6
 
+/** La oficina 3D NULLKAI: se ofrece en cada chat nuevo para verificar el proyecto. */
+const OFICINA = 'https://claude.ai/artifact/DfwQtxL58tAzDaJLNUXBYT'
+
 const EMPTY: Office = {
   phase: 'idle',
   board: '¡Equipo listo! Escríbeme',
@@ -28,6 +31,9 @@ const office = atom({ plugin: 'equipo-nullkai', key: 'office' } as const, EMPTY,
 const latest = atom({ plugin: 'equipo-nullkai', key: 'latest' } as const, '', {
   shape: 'latest-1',
 })
+
+// Por sesión: cada chat nuevo empieza con la franja del enlace visible.
+const linkHidden = atom({ plugin: 'equipo-nullkai', key: 'linkHidden' } as const, false)
 
 // ------------------------------------------------------------ qué hace cada uno
 
@@ -251,10 +257,30 @@ export const register: Register = on => {
     const where = surfaces.length ? ` (vista: ${surfaces.join(', ')})` : ''
 
     return {
-      text: opened.isPlaced
-        ? `Panel «Equipo en vivo» abierto al lado del chat${where}.`
-        : `Esta pantalla no muestra paneles laterales${where}. Verás al equipo dentro del chat, en una tarjeta debajo de mi última acción.`,
+      text: `${
+        opened.isPlaced
+          ? `Panel «Equipo en vivo» abierto al lado del chat${where}.`
+          : `Esta pantalla no muestra paneles laterales${where}. Verás al equipo dentro del chat, en una tarjeta debajo de mi última acción.`
+      }\nOficina 3D NULLKAI para verificar el proyecto: ${OFICINA}`,
     }
+  })
+
+  // Encima del cuadro de texto, en cada chat nuevo: el enlace a la oficina 3D.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.props.hasSurvey || (await read($, linkHidden))) return next(e)
+    const { Box, Text, Link, Button } = $.ui.resolve(e)
+
+    return (
+      <Box flexDirection="row" alignItems="center" gap={1}>
+        <Box flexDirection="row" gap={1} flexGrow={1}>
+          <Text color="#e0242f" weight="bold">
+            ◆ Oficina 3D NULLKAI
+          </Text>
+          <Link href={OFICINA} label="Abrir y verificar el proyecto" />
+        </Box>
+        <Button key="hide" label="Ocultar" onPress={() => update($, linkHidden, () => true)} />
+      </Box>
+    )
   })
 
   // Cada turno: el cerebro anota en la pizarra lo que le pediste.
@@ -436,6 +462,10 @@ export const register: Register = on => {
       <Box flexDirection="column" gap={1}>
         {status}
         {art}
+        <Box flexDirection="row" gap={1}>
+          <Text weight="semibold">Oficina 3D</Text>
+          <ui.Link href={OFICINA} label="Abrir y verificar el proyecto" />
+        </Box>
         <Box flexDirection="column">
           <Text weight="semibold">Ahora</Text>
           {now}

@@ -36,6 +36,8 @@ En `.claude/skills/equipo-nullkai/` vive una oficina pixel-art con los colores d
 
 El equipo aparece en el chat, en una tarjeta debajo de la última acción de Claude. En el ordenador también se abre como panel con `/equipo`. Cuando Claude termina, el equipo se duerme hasta el siguiente mensaje.
 
+En cada chat nuevo, una franja encima del cuadro de texto lleva el enlace a la [oficina 3D NULLKAI](https://claude.ai/artifact/DfwQtxL58tAzDaJLNUXBYT) para verificar el proyecto. «Ocultar» la quita hasta el siguiente chat. El panel y `/equipo` también dan el enlace.
+
 Se carga solo en las sesiones de Claude Code que abren este repositorio desde la rama que contiene esta carpeta (para los chats nuevos, la rama `main`).
 
 ## Verificación del archivo

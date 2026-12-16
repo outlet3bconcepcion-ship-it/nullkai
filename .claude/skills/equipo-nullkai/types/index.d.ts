@@ -37,6 +37,8 @@ declare module 'claude-code' {
       office: Shaped<Office>
       /** Id de la última llamada del hilo principal: su fila lleva la tarjeta del equipo. */
       latest: Shaped<string>
+      /** La franja con el enlace a la oficina 3D se ocultó en este chat. */
+      linkHidden: boolean
     }
   }
 }

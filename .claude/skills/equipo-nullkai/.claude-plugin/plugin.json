@@ -1,6 +1,6 @@
 {
   "name": "equipo-nullkai",
-  "version": "0.1.0",
-  "description": "Oficina pixel-art NULLKAI: un equipo animado que muestra en vivo cada cosa que hace Claude",
+  "version": "0.2.0",
+  "description": "Oficina pixel-art NULLKAI: un equipo animado que muestra en vivo cada cosa que hace Claude, con el enlace a la oficina 3D en cada chat nuevo",
   "types": "./types/index.d.ts"
 }

@@ -127,3 +127,57 @@ test('la última acción lleva la tarjeta del equipo dentro del chat', async ($,
   expect(await plain.find({ type: 'Svg' })).toBeUndefined()
   await plain.unmount()
 })
+
+test('cada chat nuevo muestra encima del texto el enlace a la oficina 3D', async ($, on) => {
+  const band = (surface: (typeof SURFACES)[number], hasSurvey = false) =>
+    $.ui.mount({
+      plugin: 'equipo-nullkai',
+      component: 'AbovePrompt',
+      surface,
+      props: {
+        hasSurvey,
+        isCollapsed: false,
+        isWorking: false,
+        maxRows: 4,
+        bodyColumns: 60,
+        scroll: { offset: 0, bodyRows: 4 },
+        view: {},
+      },
+    })
+
+  for (const surface of SURFACES) {
+    const ui = await band(surface)
+    const link = await ui.find({ type: 'Link' })
+    expect(link?.props.href).toBe('https://claude.ai/artifact/DfwQtxL58tAzDaJLNUXBYT')
+    expect(link?.props.label).toContain('verificar el proyecto')
+    await ui.unmount()
+  }
+
+  // Una encuesta tiene la franja: el enlace cede.
+  const survey = await band('mobile', true)
+  expect(await survey.find({ type: 'Link' })).toBeUndefined()
+  await survey.unmount()
+
+  // «Ocultar» la quita por el resto de este chat.
+  const ui = await band('mobile')
+  await ui.press({ key: 'hide' })
+  expect(await ui.find({ type: 'Link' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('el panel y /equipo también dan el enlace', async ($, on) => {
+  on('ui.open', () => ({ value: { isPlaced: false, reason: 'sin paneles' } }))
+  on('session.surfaces', () => ({ value: ['mobile'] }))
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'mobile' })
+  expect((await ui.find({ type: 'Link' }))?.props.href).toBe('https://claude.ai/artifact/DfwQtxL58tAzDaJLNUXBYT')
+  await ui.unmount()
+
+  const reply = await $.command.run({
+    command: 'equipo',
+    args: '',
+    origin: { kind: 'bridge' },
+    presentation: { isFullscreen: false, columns: 60 },
+  })
+  expect(reply.text).toContain('https://claude.ai/artifact/DfwQtxL58tAzDaJLNUXBYT')
+})
