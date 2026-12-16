@@ -23,6 +23,21 @@ En **Configuración del tema → Animaciones** puedes activar o desactivar **Ani
 
 El ZIP contiene únicamente los archivos del tema, sin catálogo ni precios ficticios. No se ha publicado en una tienda Shopify. El logo conserva su diseño original y la paleta usa negro carbón, blanco máscara, gris ceniza y rojo profundo.
 
+## Equipo en vivo (Claude)
+
+En `.claude/skills/equipo-nullkai/` vive una oficina pixel-art con los colores de NULLKAI. Muestra en tiempo real lo que hace Claude mientras trabaja en este repositorio:
+
+- **Cerebro** escribe la tarea en la pizarra y piensa el siguiente paso.
+- **Lector** lee y busca en los archivos.
+- **Código** edita y escribe archivos.
+- **Terminal** ejecuta comandos.
+- **Explorador** busca en internet y usa servicios conectados.
+- **Ayudantes** son los agentes extra que Claude manda a trabajar.
+
+El equipo aparece en el chat, en una tarjeta debajo de la última acción de Claude. En el ordenador también se abre como panel con `/equipo`. Cuando Claude termina, el equipo se duerme hasta el siguiente mensaje.
+
+Se carga solo en las sesiones de Claude Code que abren este repositorio desde la rama que contiene esta carpeta (para los chats nuevos, la rama `main`).
+
 ## Verificación del archivo
 
 SHA-256: `0b1fbbe4b3572c2ff72dda0080477f3d9fea50c753c5cfa72475dee9b345f8a2`.
